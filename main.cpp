@@ -69,5 +69,20 @@ int main() {
     if (choice == 1) play_memory();
     else             play_numerical();
 
-    return 0;
+        int choice = 0;
+        if (!(cin >> choice)) {
+            if (cin.eof()) return 0;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input. Enter 0, 1 or 2.\n";
+            continue;
+        } 
+
+        
+        if (choice == 0) return 0;
+        else if (choice == 1) play_memory();
+        else if (choice == 2) play_numerical();
+        else cout << "Invalid choice. Try again.\n";
+    }
 }
+
