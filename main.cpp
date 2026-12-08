@@ -54,15 +54,20 @@ static void play_numerical() {
 }
 
 int main() {
-    while (true) {
-        cout << "\n==============================\n";
-        cout << "       Board Games Menu       \n";
-        cout << "==============================\n";
-        cout << " 1. Memory Tic-Tac-Toe\n";
-        cout << " 2. Numerical Tic-Tac-Toe\n";
-        cout << " 0. Exit\n";
-        cout << "==============================\n";
-        cout << "> ";
+    cout << "Choose a game:\n"
+         << "1. Memory Tic-Tac-Toe\n"
+         << "2. Numerical Tic-Tac-Toe\n> ";
+
+    int choice = 0;
+    while (!(cin >> choice) || choice < 1 || choice > 2) {
+        if (cin.eof()) return 0;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Enter 1 or 2: ";
+    }
+
+    if (choice == 1) play_memory();
+    else             play_numerical();
 
         int choice = 0;
         if (!(cin >> choice)) {
