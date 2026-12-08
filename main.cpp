@@ -1,12 +1,14 @@
 #include "Memory.h"
+#include "Numerical.h"
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <optional>
 
 using namespace std;
 using namespace bgf;
 
-int main() {
+static void play_memory() {
     auto ui = make_shared<MemoryConsoleUI>();
     auto board = make_shared<MemoryBoard>();
 
@@ -39,6 +41,33 @@ int main() {
     }
 
     ui->display_message(engine.get_status_message());
+}
+
+static void play_numerical() {
+    auto ui = make_shared<NumericalConsoleUI>();
+    auto board = make_shared<NumericalBoard>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<int> engine(board, players, ui);
+    engine.run();
+}
+
+int main() {
+    cout << "Choose a game:\n"
+         << "1. Memory Tic-Tac-Toe\n"
+         << "2. Numerical Tic-Tac-Toe\n> ";
+
+    int choice = 0;
+    while (!(cin >> choice) || choice < 1 || choice > 2) {
+        if (cin.eof()) return 0;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid choice. Enter 1 or 2: ";
+    }
+
+    if (choice == 1) play_memory();
+    else             play_numerical();
 
     return 0;
 }
