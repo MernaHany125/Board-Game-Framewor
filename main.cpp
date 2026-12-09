@@ -1,6 +1,7 @@
 #include "Memory.h"
 #include "Numerical.h"
 #include "TicTacToe5x5.h"
+#include "WordTicTacToe.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -64,6 +65,22 @@ static void play_numerical() {
     GameEngine<char> engine(board, players, ui);
     engine.run();
 }
+static void play_word_tic_tac_toe() {
+    try {
+        auto ui = make_shared<WordTicTacToeUI>();
+        auto board = make_shared<WordTicTacToeBoard>("dic.txt");
+
+        auto players = ui->setup_players();
+
+        GameEngine<char> engine(board, players, ui);
+
+        engine.run();
+    }
+    catch (const exception& ex) {
+        cerr << "Could not start Word Tic-Tac-Toe: "
+             << ex.what() << '\n';
+    }
+}
 
 int main() {
     while (true) {
@@ -72,7 +89,8 @@ int main() {
         cout << "==============================\n";
         cout << " 1. Memory Tic-Tac-Toe\n";
         cout << " 2. Numerical Tic-Tac-Toe\n";
-        cout << " 3. 5 x 5 Tic Tac Toe\n";  
+        cout << " 3. 5 x 5 Tic Tac Toe\n"; 
+        cout << " 4. Word Tic-Tac-Toe\n";
         cout << " 0. Exit\n";
         cout << "==============================\n";
         cout << "> ";
@@ -82,7 +100,7 @@ int main() {
             if (cin.eof()) return 0;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-           cout << "Invalid input. Enter 0, 1, 2 or 3.\n";
+           cout << "Invalid input. Enter 0, 1, 2, 3 or 4.\n";
             continue;
         }
 
@@ -94,7 +112,9 @@ int main() {
             play_numerical();
         }  else if (choice == 3) {                 
             play_5x5();
-        } else {
+        }  else if (choice == 4) {
+             play_word_tic_tac_toe();
+        }  else {
             cout << "Invalid choice. Try again.\n";
         }
     }
