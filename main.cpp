@@ -1,5 +1,6 @@
 #include "Memory.h"
 #include "Numerical.h"
+#include "TicTacToe5x5.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -9,6 +10,16 @@ using namespace std;
 using namespace bgf;
 
 static void play_memory() {
+    
+     static void play_5x5() {
+    auto ui = make_shared<TicTacToe5x5UI>();
+    auto board = make_shared<TicTacToe5x5Board>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
     auto ui = make_shared<MemoryConsoleUI>();
     auto board = make_shared<MemoryBoard>();
 
@@ -60,6 +71,7 @@ int main() {
         cout << "==============================\n";
         cout << " 1. Memory Tic-Tac-Toe\n";
         cout << " 2. Numerical Tic-Tac-Toe\n";
+        cout << " 3. 5 x 5 Tic Tac Toe\n";  
         cout << " 0. Exit\n";
         cout << "==============================\n";
         cout << "> ";
@@ -69,7 +81,7 @@ int main() {
             if (cin.eof()) return 0;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid input. Enter 0, 1 or 2.\n";
+           cout << "Invalid input. Enter 0, 1, 2 or 3.\n";
             continue;
         }
 
@@ -79,6 +91,8 @@ int main() {
             play_memory();
         } else if (choice == 2) {
             play_numerical();
+        }  else if (choice == 3) {                 
+            play_5x5();
         } else {
             cout << "Invalid choice. Try again.\n";
         }
