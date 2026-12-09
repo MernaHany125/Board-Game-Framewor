@@ -11,15 +11,7 @@ using namespace bgf;
 
 static void play_memory() {
     
-   static void play_5x5() {
-    auto ui = make_shared<TicTacToe5x5UI>();
-    auto board = make_shared<TicTacToe5x5Board>();
 
-    auto players = ui->setup_players();
-
-    GameEngine<char> engine(board, players, ui);
-    engine.run();
-}
     auto ui = make_shared<MemoryConsoleUI>();
     auto board = make_shared<MemoryBoard>();
 
@@ -61,6 +53,15 @@ static void play_numerical() {
     auto players = ui->setup_players();
 
     GameEngine<int> engine(board, players, ui);
+    engine.run();
+}
+   static void play_5x5() {
+    auto ui = make_shared<TicTacToe5x5UI>();
+    auto board = make_shared<TicTacToe5x5Board>();
+
+    auto players = ui->setup_players();
+
+    GameEngine<char> engine(board, players, ui);
     engine.run();
 }
 
