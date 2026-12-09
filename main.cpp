@@ -11,7 +11,7 @@ using namespace bgf;
 
 static void play_memory() {
     
-     static void play_5x5() {
+   static void play_5x5() {
     auto ui = make_shared<TicTacToe5x5UI>();
     auto board = make_shared<TicTacToe5x5Board>();
 
