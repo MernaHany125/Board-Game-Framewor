@@ -2,6 +2,9 @@
 #include "Numerical.h"
 #include "TicTacToe5x5.h"
 #include "WordTicTacToe.h"
+#include "FourByFour.h"
+#include "Pyramid.h"
+#include "Obstacles.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -82,6 +85,12 @@ static void play_word_tic_tac_toe() {
     }
 }
 
+// Games #7, #8, #10 share one console UI and the standard engine loop
+static void play_xo(shared_ptr<Board<char>> board, shared_ptr<XOConsoleUI> ui) {
+    GameEngine<char> engine(board, ui->setup_players(), ui);
+    engine.run();
+}
+
 int main() {
     while (true) {
         cout << "\n==============================\n";
@@ -91,6 +100,9 @@ int main() {
         cout << " 2. Numerical Tic-Tac-Toe\n";
         cout << " 3. 5 x 5 Tic Tac Toe\n"; 
         cout << " 4. Word Tic-Tac-Toe\n";
+        cout << " 5. 4 x 4 Tic-Tac-Toe\n";
+        cout << " 6. Pyramid Tic-Tac-Toe\n";
+        cout << " 7. Obstacles Tic-Tac-Toe\n";
         cout << " 0. Exit\n";
         cout << "==============================\n";
         cout << "> ";
@@ -100,7 +112,7 @@ int main() {
             if (cin.eof()) return 0;
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-           cout << "Invalid input. Enter 0, 1, 2, 3 or 4.\n";
+           cout << "Invalid input. Enter a number from 0 to 7.\n";
             continue;
         }
 
@@ -114,6 +126,12 @@ int main() {
             play_5x5();
         }  else if (choice == 4) {
              play_word_tic_tac_toe();
+        }  else if (choice == 5) {
+            play_xo(make_shared<FourByFourBoard>(), make_shared<FourByFourUI>());
+        }  else if (choice == 6) {
+            play_xo(make_shared<PyramidBoard>(), make_shared<XOConsoleUI>(3, 9));   // AI searches whole game
+        }  else if (choice == 7) {
+            play_xo(make_shared<ObstaclesBoard>(), make_shared<XOConsoleUI>(4, 4));
         }  else {
             cout << "Invalid choice. Try again.\n";
         }
