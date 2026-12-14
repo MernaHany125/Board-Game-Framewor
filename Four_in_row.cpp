@@ -126,6 +126,7 @@ int Four_MinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
     if (sim_board.is_win(self_probe)) return 10 - depth;
+    if (depth >= 5) return 0;
     if (sim_board.is_win(opp_probe)) return depth - 10;
     if (sim_board.is_draw(self_probe)) return 0;
 
