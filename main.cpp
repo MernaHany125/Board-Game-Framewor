@@ -10,7 +10,6 @@
 #include "SUS_Game.h"
 #include "TicTacToe5x5.h"
 #include "WordTicTacToe.h"
-
 #include <cstdlib>
 #include <exception>
 #include <iostream>
