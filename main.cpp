@@ -229,6 +229,7 @@ static void play_obstacles() {
 
 int main() {
     while (true) {
+
         std::cout << "\n========== BOARD GAMES MENU ==========\n"
                   << "1. SUS\n"
                   << "2. Four-in-a-row\n"
@@ -238,13 +239,14 @@ int main() {
                   << "6. Diamond Tic-Tac-Toe\n"
                   << "7. 4 x 4 Tic-Tac-Toe\n"
                   << "8. Pyramid Tic-Tac-Toe\n"
-                  << "9. Numerical Tic-Tac-Toe (Group)\n"
-                  << "10. Obstacles Tic-Tac-Toe (Group)\n"
-                  << "11. Memory Tic-Tac-Toe (Group)\n"
+                  << "9. Numerical Tic-Tac-Toe\n"
+                  << "10. Obstacles Tic-Tac-Toe\n"
+                  << "11. Memory Tic-Tac-Toe\n"
                   << "0. Exit\n"
-                  <<"===========================================\n";
-        
-        int c = read_choice("\n Choose a game: ", 0, 11);
+                  << "========================================\n";
+
+        int c = read_choice("\nChoose a game: ", 0, 11);
+
         switch (c) {
             case 1: play_sus(); break;
             case 2: play_four_in_a_row(); break;
@@ -257,7 +259,9 @@ int main() {
             case 9: play_numerical(); break;
             case 10: play_obstacles(); break;
             case 11: play_memory(); break;
-            case 0: std::cout << "Goodbye!\n"; return 0;
+            case 0:
+                std::cout << "Goodbye!\n";
+                return 0;
         }
     }
 }
