@@ -242,7 +242,9 @@ int main() {
                   << "10. Obstacles Tic-Tac-Toe (Group)\n"
                   << "11. Memory Tic-Tac-Toe (Group)\n"
                   << "0. Exit\n";
-        int c = read_choice("Choose a game: ", 0, 11);
+                  <<"===========================================\n";
+        
+        int c = read_choice("\n Choose a game: ", 0, 11);
         switch (c) {
             case 1: play_sus(); break;
             case 2: play_four_in_a_row(); break;
