@@ -243,7 +243,7 @@ int main() {
                   << "10. Obstacles Tic-Tac-Toe\n"
                   << "11. Memory Tic-Tac-Toe\n"
                   << "0. Exit\n"
-                  << "========================================\n";
+                  << "======================================\n";
 
         int c = read_choice("\nChoose a game: ", 0, 11);
 
