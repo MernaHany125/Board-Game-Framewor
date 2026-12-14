@@ -241,7 +241,7 @@ int main() {
                   << "9. Numerical Tic-Tac-Toe (Group)\n"
                   << "10. Obstacles Tic-Tac-Toe (Group)\n"
                   << "11. Memory Tic-Tac-Toe (Group)\n"
-                  << "0. Exit\n";
+                  << "0. Exit\n"
                   <<"===========================================\n";
         
         int c = read_choice("\n Choose a game: ", 0, 11);
