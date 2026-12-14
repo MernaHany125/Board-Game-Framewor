@@ -223,7 +223,8 @@ static void play_obstacles() {
     std::string p1 = read_name("Enter Player 1 name: ");
     std::string p2 = read_name("Enter Player 2 name: ");
     std::cout << "\nStarting Obstacles Tic-Tac-Toe!\n" << p1 << " vs " << p2 << "\n";
-    ObstaclesUI ui; ui.play(p1, p2);
+   ObstaclesUI ui;
+   ui.play();
 }
 
 int main() {
