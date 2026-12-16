@@ -10,24 +10,10 @@ namespace bgf {
         std::mt19937 rng{ std::random_device{}() };
 
     public:
-        ObstaclesBoard() : GridBoard(6, 6, 4) {}
+        ObstaclesBoard();
 
-        bool update_board(const Move<char>& m) override {
-            if (!GridBoard::update_board(m)) return false;
-            if (spawn && n_moves % 2 == 0) {
-                auto empty = get_valid_moves('#');
-                std::shuffle(empty.begin(), empty.end(), rng);
-                for (int i = 0; i < 2 && i < (int)empty.size(); i++)
-                    board[empty[i].get_x()][empty[i].get_y()] = '#';
-            }
-            return true;
-        }
-
-        std::unique_ptr<Board<char>> clone() const override {
-            auto copy = std::make_unique<ObstaclesBoard>(*this);
-            copy->spawn = false;
-            return copy;
-        }
+        bool update_board(const Move<char>& m) override;
+        std::unique_ptr<Board<char>> clone() const override;
     };
 
 } // namespace bgf

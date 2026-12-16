@@ -10,13 +10,14 @@ endif()
 enable_testing()
 
 # Game rules that live in .cpp files, used by both versions
-set(GAME_SOURCES Four_in_row.cpp Memory.cpp Misere_Game.cpp Numerical.cpp SUS_Game.cpp)
+set(XO_SOURCES FourByFour.cpp Pyramid.cpp Obstacles.cpp)
+set(GAME_SOURCES Four_in_row.cpp Memory.cpp Misere_Game.cpp Numerical.cpp SUS_Game.cpp ${XO_SOURCES})
 
 # Console version
 add_executable(games main.cpp Obstacles_TicTacToe.cpp Obstacles_UI.cpp ${GAME_SOURCES})
 configure_file(dic.txt ${CMAKE_CURRENT_BINARY_DIR}/dic.txt COPYONLY)
 
-add_executable(test_games tests/test_games.cpp)
+add_executable(test_games tests/test_games.cpp ${XO_SOURCES})
 target_include_directories(test_games PRIVATE ${CMAKE_SOURCE_DIR})
 add_test(NAME test_games COMMAND test_games)
 
